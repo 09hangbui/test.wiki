@@ -1,16 +1,16 @@
-Discount logic
-•	The tax will be a calculator base on Total items after discount.
-•	Discount by the percent or by value $
-•	Apply Discount on all invoice of Gorilladesk. But still not yet applied for the estimate
-•	Apply Discount and show on pdf invoice, print invoice
-•	We still apply the discount for items negative 
-•	Discount not accept negative values
-•	We still apply taxes for negative items and has discount
+**Discount logic**
+* The tax will be a calculator base on Total items after discount.
+* Discount by the percent or by value $
+* Apply Discount on all invoice of Gorilladesk. But still not yet applied for the estimate
+* Apply Discount and show on pdf invoice, print invoice
+* We still apply the discount for items negative 
+* Discount not accept negative values
+* We still apply taxes for negative items and has discount
 % Discount = % Discount * Subtotal
 Value Discount = $ value input discount
 NOTE:
-•	IF SubTotal > 0 => Value discount have to <0
-•	IF SubTotal <0 => Value discount have to >0
+IF SubTotal > 0 => Value discount have to <0
+IF SubTotal <0 => Value discount have to >0
 Discount value:
 Tax = ( subtotal_item + ( (- discount_total )* subtotal_item / subtotal) ) * ( tax_rate *0.01)
 Discount percent:	
@@ -55,17 +55,17 @@ tax 10%: ( (-50) + ( 2 * (-50)/ ((-50) + (-30)) ) ) * 10% = $-4.875 ( Round = $-
 tax 6%: ( (-30) + ( 2 * (-30)/ ((-50) + (-30)) ) ) * 6% = $-1.755 ( Round = $-1.76 )
 total invoice:  ((-50) + (-30)) + 2 + (-4.88) + (-1.76) = $-84.64
 Apply discount on the reports
-1.	Apply discount on Payment collected report:
-•	In case have tax 1: Total =  Total amount paid * [Sum (total subtotal invoice item)/Sum(round(Invoice Item subtotal)* tax1/100)]
-•	In case have tax 2: Total collected without tax = Total amount paid * [(Sum (total subtotal invoice item) - discount) / (Sum (total subtotal invoice item) - discount + (Sum(round(Invoice Item subtotal)* tax1/100) +  Sum(round(Invoice Item subtotal)* tax2/100)))]
-2.	Apply discount on Sales tax summary report:
-•	Taxable sale = Round(Invoice item subtotal * (customer payment amount)/customer invoice total),2)
-•	Tax collected
-•	+ Case 1: A = Sum (round(Invoice item tax1/100)* invoice item subtotal* (customer payment amount/customer invoice total),2)
-3.	Apply discount on Revenue by client report, Revenue by staff report, Revenue by service report, Revenue by source report:
-•	Billed to: Total without taxes = Subtotal - discount
-•	Collected to: Total collected without tax = Total amount paid * [(Sum (total subtotal invoice item) - discount) / (Sum (total subtotal invoice item) - discount + (Sum(round(Invoice Item subtotal)* tax1/100) +  Sum(round(Invoice Item subtotal)* tax2/100)))]
-4.	Apply discount on Revenue items
+1. Apply discount on Payment collected report:
+* In case have tax 1: Total =  Total amount paid * [Sum (total subtotal invoice item)/Sum(round(Invoice Item subtotal)* tax1/100)]
+* In case have tax 2: Total collected without tax = Total amount paid * [(Sum (total subtotal invoice item) - discount) / (Sum (total subtotal invoice item) - discount + (Sum(round(Invoice Item subtotal)* tax1/100) +  Sum(round(Invoice Item subtotal)* tax2/100)))]
+2. Apply discount on Sales tax summary report:
+* Taxable sale = Round(Invoice item subtotal * (customer payment amount)/customer invoice total),2)
+* Tax collected
+* + Case 1: A = Sum (round(Invoice item tax1/100)* invoice item subtotal* (customer payment amount/customer invoice total),2)
+3. Apply discount on Revenue by client report, Revenue by staff report, Revenue by service report, Revenue by source report:
+* Billed to: Total without taxes = Subtotal - discount
+* Collected to: Total collected without tax = Total amount paid * [(Sum (total subtotal invoice item) - discount) / (Sum (total subtotal invoice item) - discount + (Sum(round(Invoice Item subtotal)* tax1/100) +  Sum(round(Invoice Item subtotal)* tax2/100)))]
+4. Apply discount on Revenue items
 Item1 value =  (Invoice_item1.subtotal/ Sub_total) * payment_amount * (Round (Sub_total/ [Invoice_item1.subtotal + Sum(Invoice_item_has_tax1.subtotal)* %tax1 ) + Sum(Invoice_item_has_tax2.subtotal)* %tax2 )])
 Ex: Invoice A has 2 item A1: 160, Item A2: 50, Tax1=0, Tax2=0, Discount =35 => Sub_total = 160+50-35 =175.  Payment amount = 175
 => Payment collected of each items are:
